@@ -85,6 +85,7 @@ lut           | Uses lookup table (LUT) of digit pairs for division/modulo of 10
 countlut      | Combines count and lut.
 branchlut     | Use branching to divide-and-conquer the range of value, make computation more parallel.
 sse2          | Based on branchlut scheme, use SSE2 SIMD instructions to convert 8 digits in parallel. The algorithm is designed by Wojciech Muła [3]. (Experiment shows it is useful for values equal to or more than 9 digits)
+triplet       | Writes three digits at a time from front to back, using a LUT of digit triplets and the fixed-point scaling of jeaiii.
 null          | Do nothing.
 
 ## FAQ
