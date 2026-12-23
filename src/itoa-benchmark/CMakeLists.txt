@@ -29,6 +29,7 @@ add_executable(
     timer.h
     tmueller.cpp
     to_string.cpp
+    triplet.cpp
     unnamed.cpp
     unrolledlut.cpp
     vc.cpp)
