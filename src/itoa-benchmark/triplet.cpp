@@ -35,13 +35,12 @@ SOFTWARE.
 // Each group is stored with a 4-byte write. The surplus byte is overwritten by
 // the next group or by the terminating null.
 
+// The table entries are stored as whole words, which needs little-endian.
+#if !defined(__BYTE_ORDER__) || __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+
 #include <stdint.h>
 #include <string.h>
 #include "test.h"
-
-#if defined(__BYTE_ORDER__) && __BYTE_ORDER__ != __ORDER_LITTLE_ENDIAN__
-#error "triplet requires a little-endian target"
-#endif
 
 namespace {
 
@@ -170,3 +169,5 @@ void i64toa_triplet(int64_t value, char* buffer) {
 }
 
 REGISTER_TEST(triplet);
+
+#endif
