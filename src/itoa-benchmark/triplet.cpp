@@ -147,12 +147,13 @@ void u32toa_triplet(uint32_t value, char* buffer) {
 }
 
 void i32toa_triplet(int32_t value, char* buffer) {
-    uint32_t u = static_cast<uint32_t>(value);
-    if (value < 0) {
-        *buffer++ = '-';
-        u = 0 - u;
-    }
-    u32toa_triplet(u, buffer);
+    // Always write the sign, but step over it only if value is negative: no
+    // branch to mispredict. Idea by Tobi Schluter (zmij).
+    const bool negative = value < 0;
+    const uint32_t u = static_cast<uint32_t>(value);
+    *buffer = '-';
+    buffer += negative;
+    u32toa_triplet(negative ? 0 - u : u, buffer);
 }
 
 void u64toa_triplet(uint64_t value, char* buffer) {
@@ -160,12 +161,12 @@ void u64toa_triplet(uint64_t value, char* buffer) {
 }
 
 void i64toa_triplet(int64_t value, char* buffer) {
-    uint64_t u = static_cast<uint64_t>(value);
-    if (value < 0) {
-        *buffer++ = '-';
-        u = 0 - u;
-    }
-    u64toa_triplet(u, buffer);
+    // See i32toa_triplet.
+    const bool negative = value < 0;
+    const uint64_t u = static_cast<uint64_t>(value);
+    *buffer = '-';
+    buffer += negative;
+    u64toa_triplet(negative ? 0 - u : u, buffer);
 }
 
 REGISTER_TEST(triplet);
